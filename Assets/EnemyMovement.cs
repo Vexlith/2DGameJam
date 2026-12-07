@@ -1,41 +1,39 @@
 using JetBrains.Annotations;
+using NUnit.Framework;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
-    public GameObject pointA;
-    public GameObject pointB;
-    public float speed = 5f;
-    public float delay = 1f;
-    public GameObject Enemy;
-    private Vector3 targetPosition;
-    
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public Node currentNode;
+    public List<Node> path = new List<Node>();
+
+    private void Update()
     {
-        Enemy.transform.position = pointA.transform.position;
-        targetPosition = pointB.transform.position;
-        StartCoroutine(MoveEnemy());
+        CreatePath();
     }
 
-    IEnumerator MoveEnemy()
+    public void CreatePath()
     {
-        while (true)
+        if (path.Count >0)
         {
-            while ((targetPosition - Enemy.transform.position).sqrMagnitude > 0.01f)
+            int x = 0;
+            transform.position = Vector3.MoveTowards(transform.position, new Vector3(path[x].transform.position.x, path[x].transform.position.y, -2), 3 * Time.deltaTime);
+
+                if (Vector2.Distance(transform.position, path[x]. transform.position ) < 0.1f)
             {
-                Enemy.transform.position = Vector3.MoveTowards(Enemy.transform.position, targetPosition, speed * Time.deltaTime);
-                yield return null;
+                currentNode = path[x];
+                path.RemoveAt(x);
             }
-            targetPosition = targetPosition == pointA.transform.position
-               ? pointB.transform.position : pointA.transform.position;
-            yield return new WaitForSeconds(delay);
         }
-    }
-    // Update is called once per frame
-    void Update()
-    {
-       
+        else
+        {
+            Node[] nodes = FindObjectsByType<Node>();
+            while (path == null || path.Count == 0)
+            {
+                path = AStarManager.instance.GeneratePath(currentNode, nodes[Random.Range(0, nodes.Length)]);
+            }
+        }
     }
 }
