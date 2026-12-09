@@ -10,6 +10,8 @@ public class Node : MonoBehaviour
     public float gScore;
     public float hScore;
 
+    public Vector3 position { get; internal set; }
+
     public float Fscore()
     {
         return gScore + hScore;

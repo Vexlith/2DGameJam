@@ -2,12 +2,17 @@ using JetBrains.Annotations;
 using NUnit.Framework;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public class EnemyMovement : MonoBehaviour
 {
     public Node currentNode;
+    public Node nextNode;
     public List<Node> path = new List<Node>();
+
+   
+
 
     private void Update()
     {

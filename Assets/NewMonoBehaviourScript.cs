@@ -22,5 +22,5 @@ public class NewMonoBehaviourScript : MonoBehaviour
     private void OnTriggerEnter2D(UnityEngine.Collider2D collision)
     {
         Debug.Log("Caught");
-    }
+    } 
 }

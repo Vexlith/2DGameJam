@@ -12,7 +12,7 @@ public class AStarManager : MonoBehaviour
     {
         instance = this;
     }
-
+ 
 
     public List<Node> GeneratePath(Node start, Node end)
     {
